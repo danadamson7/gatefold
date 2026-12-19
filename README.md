@@ -1,10 +1,17 @@
-> **Gatefold v1.1.9:** Settings → Explore uses shorter labels for the existing, unchanged Forgotten Listens, Most Played, and Top Artists controls; all ranking calculations and other features are unchanged.
+> **Gatefold v1.2.1:** Explore settings fields now sit on separate lines without parentheses around the editable limits. Settings → Appearance adds saved Dark mode, Light mode, and Purple Haze themes throughout the desktop interface. All library analytics and the Android PWA remain unchanged.
 
 # Gatefold
 
 An album-first music player for Windows and Linux. Gatefold is built around albums rather than single songs: big cover art, track lists grouped by disc, and quick ways to rediscover albums you haven't played in a while.
 
 ---
+
+## What's new in 1.2.1
+
+- **Settings → Explore:** Put the three editable rows on separate lines, preserving the exact forgotten-listen wording **"An album counts as a forgotten listen after [number] days"**. Remove parentheses from **"Albums most played [number]"** and **"Top Artists displayed [number]"**. Numeric values, limits, settings IDs, and ranking calculations are unchanged.
+- **Settings → Appearance:** Choose among **Dark mode** (the original Gatefold palette), **Light mode** (warm light surfaces, readable dark text), and **Purple Haze** (deep purple backgrounds and neon-pink controls/highlights). Palette previews help identify each mode.
+- **Saved theme:** Changes apply immediately, are kept in Gatefold's existing user settings, and restore when the app is launched again. Existing installations default to Dark mode. Artwork retains original aspect ratios and solid black letterboxing.
+- Themes cover the main navigation, Explore, Artists, Now Playing, Playlists, Songs, playback bar, settings, search, equalizer, menus, and dialogs. Other desktop behaviors and the Android PWA remain unchanged.
 
 ## What's new in 1.1.9
 
@@ -51,7 +58,7 @@ An album-first music player for Windows and Linux. Gatefold is built around albu
 This modified source package includes `BUILD_WINDOWS_INSTALLER.cmd`.
 On a 64-bit Windows 10 or 11 PC, extract the ZIP and double-click that
 file. The script downloads the necessary tools, runs the tests and
-attempts to create `Gatefold-Setup-1.1.9.exe` alongside it. An internet
+attempts to create `Gatefold-Setup-1.2.1.exe` alongside it. An internet
 connection is required. See `HOW_TO_CREATE_INSTALLER.txt` for details.
 
 **This ZIP is not itself an installer.** A Windows build must succeed before
@@ -62,9 +69,9 @@ Windows in the environment where the modification was prepared.
 
 ## Installing on Windows
 
-**Download Gatefold v1.1.9 from the successful Windows installer GitHub Actions workflow (Actions → Windows installer (CI) → Artifacts).** A release may also be published after a version tag is built.
+**Download Gatefold v1.2.1 from the successful Windows installer GitHub Actions workflow (Actions → Windows installer (CI) → Artifacts).** A release may also be published after a version tag is built.
 
-1. Download the `Gatefold-Setup-Windows` artifact from the latest successful [Windows installer workflow](https://github.com/danadamson7/gatefold/actions/workflows/build-windows-installer.yml); extract its ZIP to find `Gatefold-Setup-1.1.9.exe`.
+1. Download the `Gatefold-Setup-Windows` artifact from the latest successful [Windows installer workflow](https://github.com/danadamson7/gatefold/actions/workflows/build-windows-installer.yml); extract its ZIP to find `Gatefold-Setup-1.2.1.exe`.
 2. Double-click the downloaded file.
 3. Windows may show a blue **"Windows protected your PC"** box. This happens because the app isn't signed with a paid certificate, not because anything is wrong. Click **More info**, then **Run anyway**.
 4. Choose whether to install for just you or everyone, pick a folder (the default is fine), and click **Install**.
@@ -140,7 +147,7 @@ Whenever a commit is pushed to `main`, GitHub Actions will try to build the Wind
 
 1. Open [Windows installer (CI)](https://github.com/danadamson7/gatefold/actions/workflows/build-windows-installer.yml).
 2. Open the latest successful run and download the `Gatefold-Setup-Windows` artifact.
-3. Extract its ZIP and run `Gatefold-Setup-1.1.9.exe` on Windows.
+3. Extract its ZIP and run `Gatefold-Setup-1.2.1.exe` on Windows.
 
 The executable is not code-signed, so Windows SmartScreen may show a warning. The existing `release.yml` builds Windows and Linux release packages from version tags. For v1.0.6, update the version in `package.json` and `package-lock.json` and publish the new code using the same GitHub repository.
 

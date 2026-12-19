@@ -1,3 +1,13 @@
+# Gatefold 1.2.1 — Explore row spacing and selectable color themes
+
+- **Settings → Explore:** Display the existing forgotten-listen, Most Played, and Top Artists controls as **three separate full-width rows**. Preserve the first sentence, and remove parentheses from **"Albums most played [number]"** and **"Top Artists displayed [number]"**. No changes to numeric input keys, limits, user selections, or the ranking algorithms.
+- **Appearance:** Provide an accessible theme selector in Settings with **Dark mode**, **Light mode**, and **Purple Haze** (purple surfaces and neon-pink accents).
+- **Persistence:** Save the selected theme in `user.settings.theme` and reapply it on every application launch, defaulting older configurations to Dark mode.
+- **Styles:** A separate `themes.css` adds the Light and Purple Haze palettes and overrides existing fixed-dark chrome, panels, artist canvas, controls and dialogs while keeping the original Dark CSS and black album-art letterboxing intact.
+- **Version:** Update npm package/lockfile, portable metadata export version, Windows setup scripts and regression tests to 1.2.1. Android PWA unchanged.
+
+---
+
 # Gatefold 1.1.9 — Settings → Explore label cleanup
 
 - Preserve **"An album counts as a forgotten listen after [number] days"** and remove the trailing words "without a play".

@@ -1,0 +1,357 @@
+/*
+ * Gatefold 1.2.1 — user-selectable color themes.
+ * styles.css is the original Dark mode; only Light and Purple Haze override it.
+ * Square artwork containers remain solid black to preserve letter/pillarboxing.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f2ed;
+  --bg-1: #ffffff;
+  --bg-2: #f1ebe3;
+  --bg-3: #e8e0d6;
+  --line: #dfd7cb;
+  --line-2: #c4b9a9;
+  --gold: #86552b;
+  --gold-hi: #643913;
+  --tan: #79593e;
+  --text: #241e17;
+  --text-2: #4b4036;
+  --text-3: #6a5f54;
+  --sel: #af8051;
+  --danger: #a33440;
+  --theme-top: linear-gradient(#fffdf9, #eee8df 65%, #e9e2d9);
+  --theme-player: linear-gradient(#fffdf9, #e9e3db);
+  --theme-panel: linear-gradient(#ffffff, #f5f0e8);
+  --theme-card: linear-gradient(#ffffff, #f7f3ed);
+  --theme-pl: linear-gradient(#f3eade, var(--bg) 400px);
+  --theme-selected: linear-gradient(90deg, #ead9c4, #f4ede4);
+  --theme-rail: linear-gradient(90deg, #e9ded0, #faf5ec);
+  --theme-rail-hover: #e4d3bf;
+  --theme-quick: linear-gradient(#e9c898, #d5a96e);
+  --theme-quick-hover: linear-gradient(#f1d7af, #deb882);
+  --theme-quick-ink: #291d0f;
+  --theme-popup: #fffdf9;
+  --theme-input: #fffefa;
+  --theme-track: #d3c5b5;
+  --theme-scroll: #b5a393;
+  --theme-scroll-hover: #98806a;
+  --theme-row: rgba(80, 61, 37, .035);
+  --theme-hover: rgba(86, 61, 38, .075);
+  --theme-overlay: rgba(47, 38, 29, .23);
+  --theme-switch-track: #d4c7b7;
+  --theme-switch-knob: #ffffff;
+  --theme-switch-on: #9b7147;
+  --theme-canvas-a: #fdfaf5;
+  --theme-canvas-b: #eee8df;
+}
+:root[data-theme="purple-haze"] {
+  color-scheme: dark;
+  --bg: #100718;
+  --bg-1: #170a25;
+  --bg-2: #231037;
+  --bg-3: #341747;
+  --line: #452453;
+  --line-2: #653678;
+  --gold: #ff58d5;
+  --gold-hi: #ffa4ef;
+  --tan: #d783ea;
+  --text: #f5e8ff;
+  --text-2: #dac0e9;
+  --text-3: #ac8fbe;
+  --sel: #b13cdb;
+  --danger: #ff6289;
+  --theme-top: linear-gradient(#30133f, #1d0c2c 65%, #13081f);
+  --theme-player: linear-gradient(#1a0b29, #331342);
+  --theme-panel: linear-gradient(#2c123e, #160922);
+  --theme-card: linear-gradient(#2b123c, #170a28);
+  --theme-pl: linear-gradient(#321345, var(--bg) 400px);
+  --theme-selected: linear-gradient(90deg, #5a1e64, #2c103e);
+  --theme-rail: linear-gradient(90deg, #4b155f, #200b30);
+  --theme-rail-hover: #612077;
+  --theme-quick: linear-gradient(#ff88e9, #e833bc);
+  --theme-quick-hover: linear-gradient(#ffb2f2, #fb55da);
+  --theme-quick-ink: #240524;
+  --theme-popup: #251135;
+  --theme-input: #180b29;
+  --theme-track: #4c285f;
+  --theme-scroll: #68407e;
+  --theme-scroll-hover: #a84eac;
+  --theme-row: rgba(244, 123, 244, .045);
+  --theme-hover: rgba(255, 117, 228, .095);
+  --theme-overlay: rgba(9, 2, 17, .62);
+  --theme-switch-track: #4d2862;
+  --theme-switch-knob: #e2bce9;
+  --theme-switch-on: #d730b6;
+  --theme-canvas-a: #2c0f40;
+  --theme-canvas-b: #10061e;
+}
+
+/* The original dark CSS is untouched when data-theme is dark or absent. */
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #topbar {
+  background: var(--theme-top);
+  border-bottom-color: var(--line-2);
+  box-shadow: 0 1px 0 var(--line) inset, 0 4px 14px rgba(0,0,0,.18);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #playerbar {
+  background: var(--theme-player);
+  border-top-color: var(--line-2);
+  box-shadow: 0 -1px 0 var(--line) inset, 0 -4px 14px rgba(0,0,0,.17);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .drawer,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .modal,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #eq-panel {
+  background: var(--theme-panel);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .xcol {
+  background: var(--theme-card);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .pl-view {
+  background: var(--theme-pl);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .side-item.on,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .qrow.cur {
+  background: var(--theme-selected);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #page-artists .artist-return-rail {
+  background: var(--theme-rail);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #page-artists .artist-return-rail:hover,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #page-artists .artist-return-rail:focus-visible {
+  background: var(--theme-rail-hover);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .btn.primary,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .qp,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .play-btn {
+  background: var(--theme-quick);
+  color: var(--theme-quick-ink);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .btn.primary:hover {
+  background: var(--theme-quick-hover);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .play-fab {
+  background: var(--theme-quick);
+  color: var(--theme-quick-ink);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .play-fab:hover {
+  background: var(--theme-quick-hover);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .dice-hero {
+  background: var(--theme-card);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .bar .track,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #volume::-webkit-slider-runnable-track {
+  background: var(--theme-track);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #volume::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, var(--gold) var(--v,80%), var(--theme-track) var(--v,80%));
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .bar .fill {
+  background: linear-gradient(90deg, var(--sel), var(--gold-hi));
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #toast,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #ctxmenu ul,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #search-panel,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #scanbar span {
+  background: var(--theme-popup);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #ctxmenu li:hover,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .sr:hover,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .sr.kb {
+  background: var(--bg-3);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .modal input:not([type=checkbox]),
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .modal textarea {
+  background: var(--theme-input);
+  color: var(--text);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .toggle span {
+  background: var(--theme-switch-track);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .toggle span::after {
+  background: var(--theme-switch-knob);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .toggle input:checked + span {
+  background: var(--theme-switch-on);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .toggle input:checked + span::after {
+  background: var(--theme-switch-knob);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .eq-band input[type=range]::-webkit-slider-runnable-track {
+  background: var(--theme-track);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .eq-band input[type=range]::-webkit-slider-thumb {
+  background: var(--theme-quick);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) ::-webkit-scrollbar-thumb {
+  background-color: var(--theme-scroll);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--theme-scroll-hover);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) ::selection {
+  background: var(--sel);
+  color: var(--theme-quick-ink);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .vt-row.odd {
+  background: var(--theme-row);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .icon-btn:hover,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .xcol-switch button:hover:not(.on),
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .trow:hover {
+  background: var(--theme-hover);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #settings.open,
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .modal-wrap {
+  background: var(--theme-overlay);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) #scanbar .fill {
+  background: var(--gold);
+}
+:root:is([data-theme="light"], [data-theme="purple-haze"]) .album-view {
+  --tint-a: var(--theme-canvas-a);
+  --tint-b: var(--theme-canvas-b);
+}
+:root[data-theme="light"] .av-main,
+:root[data-theme="light"] .tri,
+:root[data-theme="light"] .disc {
+  color: var(--text);
+}
+:root[data-theme="light"] .av-facts,
+:root[data-theme="light"] .av-sub,
+:root[data-theme="light"] .trow .ta {
+  color: var(--text-3);
+}
+:root[data-theme="light"] .trow .n,
+:root[data-theme="light"] .trow .d,
+:root[data-theme="light"] .album-view .chip {
+  color: var(--text-2);
+}
+:root[data-theme="light"] .album-view .chip {
+  background: var(--bg-2);
+  border-color: var(--line-2);
+}
+:root[data-theme="light"] .album-view .chip:hover {
+  color: var(--gold-hi);
+  border-color: var(--gold);
+}
+:root[data-theme="light"] .close-x {
+  color: var(--text-2);
+  background: var(--bg-2);
+}
+:root[data-theme="light"] .close-x:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+:root[data-theme="light"] #page-artists .artist-album-view .av-alt-backdrop {
+  opacity: .22;
+}
+:root[data-theme="light"] #page-artists .artist-album-view .trow {
+  text-shadow: none;
+}
+/* Album art still uses its original solid black letterbox/pillarbox background. */
+
+/* Give every Explore setting its own row instead of allowing adjacent labels to run together. */
+.drawer .explore-settings .explore-setting-row {
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  line-height: 1.65;
+}
+.drawer .explore-settings .explore-setting-row:last-child { margin-bottom: 2px; }
+.drawer .explore-settings .explore-setting-row input {
+  width: 70px;
+  margin: 0 4px;
+  vertical-align: middle;
+}
+
+/* Accessible three-way theme selector with miniature palette previews. */
+.drawer .theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.drawer .theme-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 8px;
+  cursor: pointer;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--text-2);
+  font: 600 12px var(--ui);
+  text-align: center;
+}
+.drawer .theme-choice:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+.drawer .theme-choice:has(input:checked) {
+  border-color: var(--gold);
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  background: var(--bg-3);
+}
+.drawer .theme-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.drawer .theme-choice:has(input:focus-visible) {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 2px;
+}
+.drawer .theme-swatch {
+  display: block;
+  position: relative;
+  height: 45px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(122,102,131,.28);
+}
+.drawer .theme-swatch > span {
+  position: absolute;
+  left: 10px;
+  right: 18px;
+  top: 10px;
+  height: 8px;
+  border-radius: 5px;
+}
+.drawer .theme-swatch-dark {
+  background: linear-gradient(135deg, #211d18, #090807);
+}
+.drawer .theme-swatch-dark > span {
+  background: #dcae74;
+  box-shadow: 0 15px 0 -1px #5c4837;
+}
+.drawer .theme-swatch-light {
+  background: linear-gradient(135deg, #ffffff, #eee5d9);
+}
+.drawer .theme-swatch-light > span {
+  background: #86552b;
+  box-shadow: 0 15px 0 -1px #d5c5b5;
+}
+.drawer .theme-swatch-purple-haze {
+  background: linear-gradient(135deg, #4a145e, #12071d);
+}
+.drawer .theme-swatch-purple-haze > span {
+  background: #ff58d5;
+  box-shadow: 0 15px 0 -1px #8e459f;
+}
+.drawer .theme-choice-label {
+  display: block;
+  white-space: nowrap;
+}
+.drawer .appearance-settings p { margin-top: 11px; }
+@media (max-width: 365px) {
+  .drawer .theme-options { gap: 5px; }
+  .drawer .theme-choice { padding: 6px 4px; font-size: 11px; }
+}

@@ -1,4 +1,5 @@
 import { S, loadUser, saveUser, setLibrary, playlist, createPlaylist, addToPlaylist, albumArt, artHtml, SONG_COLUMNS } from './store.js';
+import { applyTheme } from './theme.js';
 import { player } from './player.js';
 import { $, $$, esc, fmtTime, on, emit, shuffle, albumArtistNames } from './util.js';
 import { icon } from './icons.js';
@@ -589,6 +590,7 @@ async function boot() {
   S.info = await window.gf.info();
   document.body.classList.add(`os-${S.info.platform}`);
   await loadUser();
+  applyTheme(S.user.settings.theme);
   if (S.info.testFolders) S.user.settings.folders = S.info.testFolders;
   else if (!S.user.settings.folders.length && S.info.musicDir) S.user.settings.folders = [S.info.musicDir];
   setLibrary(await window.gf.getLibrary());

@@ -1,4 +1,5 @@
 import { createMetadataExport, restoreMetadata } from './transfer.js';
+import { applyTheme, normalizeTheme } from './theme.js';
 // Overlays: context menus, modal dialogs, search, settings drawer, equalizer, toasts.
 import { S, saveUser, updateOverrides, updateAlbumOverrides, albumArt, artHtml, trackStats, albumStats, artistImage, placeholder } from './store.js';
 import { player, EQ_FREQS, EQ_PRESETS } from './player.js';
@@ -406,10 +407,21 @@ export async function renderSettings(el = $('#settings'), handlers) {
       <p class="muted" id="settings-scan">${S.tracks.size} songs · ${S.albums.size} albums · ${S.artists.size} album artists</p>
       <label class="toggle"><input type="checkbox" data-merge ${s.mergeDiscs ? 'checked' : ''}><span></span>Combine “Disc 1 / Disc 2” folders into one album</label>
     </section>
-    <section><h3>Explore</h3>
-      <label class="inline">An album counts as a <b>forgotten listen</b> after <input type="number" min="7" max="3650" data-forgot value="${s.forgottenDays}"> days</label>
-      <label class="inline">Albums most played (<input type="number" min="1" max="500" step="1" data-most-played-limit value="${s.mostPlayedLimit ?? 50}">)</label>
-      <label class="inline">Top Artists displayed (<input type="number" min="1" max="250" step="1" data-top-artists-limit value="${s.topArtistsLimit ?? 25}">)</label>
+    <section class="explore-settings"><h3>Explore</h3>
+      <label class="inline explore-setting-row">An album counts as a <b>forgotten listen</b> after <input type="number" min="7" max="3650" data-forgot value="${s.forgottenDays}"> days</label>
+      <label class="inline explore-setting-row">Albums most played <input type="number" min="1" max="500" step="1" data-most-played-limit value="${s.mostPlayedLimit ?? 50}"></label>
+      <label class="inline explore-setting-row">Top Artists displayed <input type="number" min="1" max="250" step="1" data-top-artists-limit value="${s.topArtistsLimit ?? 25}"></label>
+    </section>
+    <section class="appearance-settings"><h3>Appearance</h3>
+      <fieldset class="theme-options" aria-label="Color theme">
+        ${[['dark','Dark mode'], ['light','Light mode'], ['purple-haze','Purple Haze']].map(([value, label]) =>
+          `<label class="theme-choice">
+            <input type="radio" name="gatefold-theme" data-theme-choice value="${value}" ${normalizeTheme(s.theme) === value ? 'checked' : ''}>
+            <span class="theme-swatch theme-swatch-${value}" aria-hidden="true"><span></span></span>
+            <span class="theme-choice-label">${label}</span>
+          </label>`).join('')}
+      </fieldset>
+      <p class="muted">Your selection applies immediately and is saved for the next launch.</p>
     </section>
     <section><h3>Playlists</h3>
       <div class="row"><button class="btn ghost" data-m3u>${icon('folder')}Import .m3u playlists from music folders</button></div>
@@ -466,6 +478,13 @@ export async function renderSettings(el = $('#settings'), handlers) {
       emit('settings');
     };
   }
+  el.querySelectorAll('[data-theme-choice]').forEach((input) => {
+    input.onchange = () => {
+      if (!input.checked) return;
+      s.theme = applyTheme(input.value);
+      saveUser();
+    };
+  });
   el.querySelector('[data-m3u]').onclick = handlers.importM3u;
   el.querySelector('[data-cache]').onclick = async () => {
     await window.gf.clearCache();

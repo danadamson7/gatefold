@@ -21,6 +21,7 @@ const DEFAULT_USER = () => ({
     folders: [],
     mergeDiscs: true,
     forgottenDays: 60,
+    theme: 'dark',
     mostPlayedLimit: 50,
     topArtistsLimit: 25,
     lastPlayedColumnMigrated: false,
