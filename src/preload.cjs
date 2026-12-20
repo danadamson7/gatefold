@@ -14,6 +14,7 @@ contextBridge.exposeInMainWorld('gf', {
   pickImage: () => ipcRenderer.invoke('image:pick'),
   pickAlternateAlbumArt: () => ipcRenderer.invoke('image:pick-alternate'),
   lyrics: (id) => ipcRenderer.invoke('lyrics:get', id),
+  searchAzlyrics: (id) => ipcRenderer.invoke('lyrics:search-azlyrics', id),
   prepare: (id) => ipcRenderer.invoke('media:prepare', id),
   findM3u: (folders) => ipcRenderer.invoke('m3u:scan', folders),
   cacheSize: () => ipcRenderer.invoke('cache:size'),

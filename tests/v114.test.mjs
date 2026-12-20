@@ -52,12 +52,12 @@ test('Now Playing center cover scales 109 percent without a vertical scrollbar',
   assert.match(css, /\.np-center\s*\{[^}]*overflow-y:\s*hidden/);
 });
 
-test('package and Windows installer version match Gatefold 1.2.1', () => {
+test('package and Windows installer version match Gatefold 1.2.2', () => {
   const pkg = JSON.parse(read('package.json'));
   const lock = JSON.parse(read('package-lock.json'));
-  assert.equal(pkg.version, '1.2.1');
-  assert.equal(lock.version, '1.2.1');
-  assert.equal(lock.packages[''].version, '1.2.1');
-  assert.match(read('BUILD_WINDOWS_INSTALLER.cmd'), /Gatefold-Setup-1\.2\.1\.exe/);
-  assert.match(read('scripts/Build-Windows.ps1'), /Gatefold-Setup-1\.2\.1\.exe/);
+  assert.equal(pkg.version, '1.2.2');
+  assert.equal(lock.version, '1.2.2');
+  assert.equal(lock.packages[''].version, '1.2.2');
+  assert.match(read('BUILD_WINDOWS_INSTALLER.cmd'), /Gatefold-Setup-1\.2\.2\.exe/);
+  assert.match(read('scripts/Build-Windows.ps1'), /Gatefold-Setup-1\.2\.2\.exe/);
 });

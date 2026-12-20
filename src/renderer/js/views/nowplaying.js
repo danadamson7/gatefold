@@ -77,7 +77,8 @@ async function loadLyrics(body, t) {
   } else {
     body.classList.remove('synced');
     body.innerHTML = `<div class="empty">No lyrics for this song.<br><button class="btn ghost" data-act="edit-lyrics" data-tid="${t.id}">${icon('edit')}Add lyrics</button>
-      <small>Gatefold also reads lyrics tags and .lrc files next to the song.</small></div>`;
+      <button class="btn ghost" data-act="search-azlyrics" data-tid="${t.id}" title="Search AZLyrics in your browser">Search AZLyrics ↗</button>
+      <small>Gatefold also reads lyrics tags and .lrc files next to the song. AZLyrics opens in your browser; nothing is imported or overwritten automatically.</small></div>`;
   }
 }
 

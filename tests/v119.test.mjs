@@ -1,4 +1,4 @@
-// Gatefold 1.2.1: Explore settings labels only; existing numeric controls stay wired.
+// Gatefold 1.2.2: Explore settings labels only; existing numeric controls stay wired.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -35,13 +35,13 @@ test('settings backend behavior, numeric bounds and analytics are retained', () 
   assert.match(explore, /listenedSeconds: albumListeningSeconds\(x\.a\)/);
 });
 
-test('version and installer filenames are consistently 1.2.1', () => {
+test('version and installer filenames are consistently 1.2.2', () => {
   const pkg = JSON.parse(read('package.json'));
   const lock = JSON.parse(read('package-lock.json'));
-  assert.equal(pkg.version, '1.2.1');
-  assert.equal(lock.version, '1.2.1');
-  assert.equal(lock.packages[''].version, '1.2.1');
-  assert.match(read('BUILD_WINDOWS_INSTALLER.cmd'), /Gatefold-Setup-1\.2\.1\.exe/);
-  assert.match(read('scripts/Build-Windows.ps1'), /Gatefold-Setup-1\.2\.1\.exe/);
-  assert.match(read('src/renderer/js/transfer.js'), /appVersion: '1\.2\.1'/);
+  assert.equal(pkg.version, '1.2.2');
+  assert.equal(lock.version, '1.2.2');
+  assert.equal(lock.packages[''].version, '1.2.2');
+  assert.match(read('BUILD_WINDOWS_INSTALLER.cmd'), /Gatefold-Setup-1\.2\.2\.exe/);
+  assert.match(read('scripts/Build-Windows.ps1'), /Gatefold-Setup-1\.2\.2\.exe/);
+  assert.match(read('src/renderer/js/transfer.js'), /appVersion: '1\.2\.2'/);
 });

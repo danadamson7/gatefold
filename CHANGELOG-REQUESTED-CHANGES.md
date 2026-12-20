@@ -1,3 +1,12 @@
+# Gatefold 1.2.2 — Light-mode album contrast and missing-lyrics lookup
+
+- **Light mode / selected Artists album:** Use near-white text for song titles, numbers and lengths on cover-derived dark album detail canvases, with clearer heading and supporting credits. Other themes and colors remain unchanged.
+- **Now Playing / Lyrics:** When no lyrics are available from a user override, adjacent `.lrc` file, or embedded metadata, offer a **Search AZLyrics** button in the existing missing-lyrics state, opening a browser search for artist and track title.
+- **Rights and preservation:** AZLyrics does not provide an authorized lyric-feed API for this integration, so automatic downloading and copying is deliberately not included. Existing lyrics always take precedence, and no lyric values or music files are modified by the lookup. Manual Add lyrics remains available.
+- Update npm package, lockfile, Windows installer and metadata-export version to 1.2.2. Android PWA unchanged.
+
+---
+
 # Gatefold 1.2.1 — Explore row spacing and selectable color themes
 
 - **Settings → Explore:** Display the existing forgotten-listen, Most Played, and Top Artists controls as **three separate full-width rows**. Preserve the first sentence, and remove parentheses from **"Albums most played [number]"** and **"Top Artists displayed [number]"**. No changes to numeric input keys, limits, user selections, or the ranking algorithms.

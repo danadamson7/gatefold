@@ -221,6 +221,15 @@ function registerIpc() {
     if (t.lyrics) return { text: t.lyrics, source: 'tag' };
     return null;
   });
+  // AZLyrics does not provide an authorized lyrics API for this app.
+  // Open a browser search for tracks with missing lyrics; never download or store site content.
+  ipcMain.handle('lyrics:search-azlyrics', async (_e, id) => {
+    const t = typeof id === 'string' ? lib.track(id) : null;
+    if (!t) return false;
+    const query = new URLSearchParams({ q: `site:azlyrics.com/lyrics/ "${t.artist}" "${t.title}" lyrics` });
+    await shell.openExternal('https://www.google.com/search?' + query.toString());
+    return true;
+  });
   ipcMain.handle('media:prepare', async (_e, id) => {
     const t = lib.track(id);
     if (t && needsTranscode(t)) await transcoder.get(t).catch(() => {});

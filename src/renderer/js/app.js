@@ -275,6 +275,10 @@ const A = {
     player.playList(rows.map((t) => t.id), +d.idx, { type: 'songs', label });
   },
   'edit-lyrics': (d) => songProperties(d.tid, 'lyrics'),
+  'search-azlyrics': async (d) => {
+    try { await window.gf.searchAzlyrics(d.tid); }
+    catch { toast('Could not open AZLyrics search in your browser'); }
+  },
   'add-folder': () => addFolder(),
 };
 

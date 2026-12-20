@@ -355,3 +355,31 @@
   .drawer .theme-options { gap: 5px; }
   .drawer .theme-choice { padding: 6px 4px; font-size: 11px; }
 }
+
+/* v1.2.2: album artwork can tint the Artists detail canvas very dark, even
+ * in Light mode. Keep its song titles, track numbers and lengths bright
+ * against the cover-derived tint; do not change the light sidebar or the art.
+ */
+:root[data-theme="light"] #page-artists .artist-album-view .av-main,
+:root[data-theme="light"] #page-artists .artist-album-view .av-main h1,
+:root[data-theme="light"] #page-artists .artist-album-view .disc,
+:root[data-theme="light"] #page-artists .artist-album-view .tri {
+  color: #fff7f0;
+}
+:root[data-theme="light"] #page-artists .artist-album-view .trow .tt,
+:root[data-theme="light"] #page-artists .artist-album-view .trow .d,
+:root[data-theme="light"] #page-artists .artist-album-view .trow .n {
+  color: #f9f6f0;
+  text-shadow: 0 1px 3px #08070c;
+}
+:root[data-theme="light"] #page-artists .artist-album-view .av-sub,
+:root[data-theme="light"] #page-artists .artist-album-view .av-sub a,
+:root[data-theme="light"] #page-artists .artist-album-view .trow .ta {
+  color: #e8dfe7;
+}
+:root[data-theme="light"] #page-artists .artist-album-view .trow:hover {
+  background: rgba(255,255,255,.085);
+}
+:root[data-theme="light"] #page-artists .artist-album-view .trow.playing-row .num {
+  color: #ffdc9d;
+}
