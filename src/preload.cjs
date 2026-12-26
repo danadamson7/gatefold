@@ -3,6 +3,15 @@ const { contextBridge, ipcRenderer } = require('electron');
 const on = (channel) => (cb) => ipcRenderer.on(channel, (_e, payload) => cb(payload));
 
 contextBridge.exposeInMainWorld('gf', {
+  cloud: {
+    status: () => ipcRenderer.invoke('cloud:status'),
+    guide: () => ipcRenderer.invoke('cloud:guide'),
+    signIn: (apiKey) => ipcRenderer.invoke('cloud:sign-in', apiKey),
+    cancel: () => ipcRenderer.invoke('cloud:cancel'),
+    copyRules: () => ipcRenderer.invoke('cloud:rules'),
+    sync: (owner) => ipcRenderer.invoke('cloud:sync', owner),
+    signOut: () => ipcRenderer.invoke('cloud:sign-out'),
+  },
   info: () => ipcRenderer.invoke('app:info'),
   getLibrary: () => ipcRenderer.invoke('lib:get'),
   scan: (folders, merge) => ipcRenderer.invoke('lib:scan', { folders, merge }),

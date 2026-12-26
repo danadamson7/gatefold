@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Copy rules in Gatefold inserts your own Firebase UID here.
+    match /users/{userId}/gatefoldStats/{bucket} {
+      function owner() {
+        return request.auth != null
+          && request.auth.uid == 'GATEFOLD_OWNER_UID'
+          && request.auth.uid == userId
+          && request.auth.token.email_verified == true
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow get, list: if owner();
+      allow create, update: if owner()
+        && bucket.matches('b[0-9a-f]')
+        && request.resource.data.keys().hasOnly(['schema', 'payload'])
+        && request.resource.data.schema == 1
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 850000;
+    }
+  }
+}

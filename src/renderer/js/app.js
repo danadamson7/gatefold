@@ -1,3 +1,4 @@
+import { startCloud } from './cloud.js';
 import { S, loadUser, saveUser, setLibrary, playlist, createPlaylist, addToPlaylist, albumArt, artHtml, SONG_COLUMNS } from './store.js';
 import { applyTheme } from './theme.js';
 import { player } from './player.js';
@@ -567,6 +568,7 @@ on('library', () => {
   render();
   updateTrack();
 });
+on('cloudStats', () => render());
 on('art', () => render());
 on('settings', () => { if (S.ui.page === 'explore') render('explore'); });
 on('playlists', () => { if (S.ui.page === 'playlists' || S.ui.page === 'explore') render(); });
@@ -606,6 +608,7 @@ async function boot() {
   player.restore();
   go(PAGES.includes(S.user.lastPage) ? S.user.lastPage : 'explore');
   const scan = rescan(!S.tracks.size);
+  if (!S.info.shot) startCloud();
   window.__gf = { S, player, go, openAlbum, openArtist, A, render, scan, createPlaylist, songProperties, ready: true };
 }
 

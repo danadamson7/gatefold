@@ -758,3 +758,8 @@ kbd { font: 11px var(--ui); color: var(--text-3); border: 1px solid var(--line-2
 #page-artists .artist-return-rail:focus-visible {
   color: var(--gold-hi); background: #332719; box-shadow: inset 3px 0 0 var(--gold);
 }
+
+#google-sync { overflow-wrap: anywhere; }
+#google-sync label { width: 100%; font: 13px var(--ui); }
+#google-sync input { display: block; width: 100%; margin: 6px 0; padding: 9px; background: var(--bg); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; }
+#google-sync [role=status] { color: var(--gold-hi); }

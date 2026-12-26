@@ -5,6 +5,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Library, hash } from './library.mjs';
+import { registerCloud } from './cloud/ipc.mjs';
 import { Transcoder, needsTranscode } from './transcode.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -108,7 +109,8 @@ function saveUser(json) {
     const tmp = userFile() + '.tmp';
     await fsp.writeFile(tmp, json);
     await fsp.rename(tmp, userFile());
-  }).catch((err) => console.error('saving user data failed', err));
+    return true;
+  }).catch((err) => { console.error('saving user data failed', err); return false; });
   return userWrite;
 }
 
@@ -301,9 +303,10 @@ function createWindow() {
     fs.writeFileSync(boundsFile(), JSON.stringify(bounds));
   });
   win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
+    if (/^https:\/\//i.test(url)) shell.openExternal(url);
     return { action: 'deny' };
   });
+  win.webContents.on('will-navigate', (event) => event.preventDefault());
   win.loadURL('gf://app/index.html');
 }
 
@@ -319,6 +322,7 @@ app.whenReady().then(async () => {
   transcoder = new Transcoder(path.join(userData(), 'transcode'));
   protocol.handle('gf', handle);
   registerIpc();
+  registerCloud({ dir: userData(), library: lib, window: () => win, readUser });
   createWindow();
   if (shotDir) (await import('./shoot.mjs')).default(win, shotDir);
 });

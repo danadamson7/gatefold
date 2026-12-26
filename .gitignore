@@ -8,3 +8,7 @@ shots-real/
 
 .build-tools/
 Gatefold-Setup-*.exe
+
+client_secret*.json
+*firebase-adminsdk*.json
+google-session.bin*

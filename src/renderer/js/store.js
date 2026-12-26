@@ -200,6 +200,12 @@ export function albumStats(album) {
 export function recordPlay(id, source) {
   const st = S.user.stats;
   const s = (st.tracks[id] ||= { n: 0, last: 0 });
+  const link = S.user.cloud;
+  if (link?.enabled) {
+    const bump = (map, key) => { map[key] = (map[key] || 0) + 1; };
+    bump(link.ticks.tracks, id);
+    if (source?.type === 'playlist') bump(link.ticks.playlists, source.id);
+  }
   s.n++;
   s.last = Date.now();
   if (source?.type === 'playlist') {

@@ -1,3 +1,4 @@
+import { draw as drawCloud, pauseSync } from './cloud.js';
 import { createMetadataExport, restoreMetadata } from './transfer.js';
 import { applyTheme, normalizeTheme } from './theme.js';
 // Overlays: context menus, modal dialogs, search, settings drawer, equalizer, toasts.
@@ -430,6 +431,7 @@ export async function renderSettings(el = $('#settings'), handlers) {
       <p class="muted">WMA, APE and ALAC files are converted for playback the first time they play (needs ffmpeg). Cache: <span id="cache-size">…</span></p>
       <div class="row"><button class="btn ghost" data-cache>${icon('trash')}Clear conversion cache</button></div>
     </section>
+    <section id="google-sync"></section>
     <section><h3>Statistics</h3>
       <div class="row"><button class="btn ghost" data-export>${icon('folder')}Export metadata…</button>
         <button class="btn ghost" data-import>${icon('folder')}Import metadata…</button></div>
@@ -453,6 +455,7 @@ export async function renderSettings(el = $('#settings'), handlers) {
       handlers.rescan();
     };
   });
+  drawCloud(confirmBox);
   el.querySelector('[data-add]').onclick = handlers.addFolder;
   el.querySelector('[data-rescan]').onclick = () => handlers.rescan(true);
   el.querySelector('[data-merge]').onchange = (e) => {
@@ -505,14 +508,16 @@ export async function renderSettings(el = $('#settings'), handlers) {
     try {
       if (file.size > 100_000_000) throw new Error('File is too large');
       const data = JSON.parse(await file.text());
-      if (!(await confirmBox('Import metadata?', 'Matching song overrides and play counts will be updated. Existing music files will not change.', 'Import'))) return;
+      if (!(await confirmBox('Import metadata?', 'Matching song overrides and play counts will be updated. Cloud sync will pause. Music files stay unchanged.', 'Import'))) return;
+      pauseSync();
       const r = restoreMetadata(data);
       toast(`Imported ${r.matched} tracks and ${r.playlists} playlists (${r.skipped} skipped)`);
       renderSettings(el, handlers);
     } catch (err) { toast(`Import failed: ${err.message}`); }
   };
   el.querySelector('[data-reset]').onclick = async () => {
-    if (!(await confirmBox('Reset play counts?', 'This clears every play count and last-played date. Playlists are kept.', 'Reset'))) return;
+    if (!(await confirmBox('Reset play counts?', 'This clears every play count and last-played date. Cloud sync will pause. Cloud counts and playlists are kept.', 'Reset'))) return;
+    pauseSync();
     S.user.stats = { tracks: {}, playlists: {} };
     saveUser();
     emit('settings');

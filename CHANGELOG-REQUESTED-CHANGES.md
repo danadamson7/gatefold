@@ -1,3 +1,7 @@
+# Gatefold 1.3.0 — Google account and listening statistics
+
+Optional desktop sign-in, owner-only Firestore rules, offline play counters and two-way listening sync. See the [setup guide](GOOGLE-SYNC.md).
+
 # Gatefold 1.2.2 — Light-mode album contrast and missing-lyrics lookup
 
 - **Light mode / selected Artists album:** Use near-white text for song titles, numbers and lengths on cover-derived dark album detail canvases, with clearer heading and supporting credits. Other themes and colors remain unchanged.
